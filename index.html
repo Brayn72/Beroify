@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18 - Yeni Yaş (Official Release)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* GENEL AYARLAR */
+        body {
+            margin: 0; padding: 0; background-color: #050505; color: #fff; font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden; display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+        .bg-gradient {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 10%, #4b0082 0%, #000000 60%); z-index: -1; opacity: 0.6;
+        }
+        .container {
+            width: 90%; max-width: 400px; background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(10px);
+            border-radius: 20px; padding: 20px; box-shadow: 0 0 30px rgba(138, 43, 226, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1); text-align: center; display: none; animation: fadeIn 1s ease;
+        }
+        .welcome-screen { text-align: center; z-index: 10; }
+        .start-btn {
+            background: linear-gradient(45deg, #8A2BE2, #0000FF); color: white; border: none; padding: 15px 40px;
+            font-size: 1.2rem; font-weight: bold; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5); transition: transform 0.2s;
+        }
+        .start-btn:active { transform: scale(0.95); }
+        .album-art-container { position: relative; width: 250px; height: 250px; margin: 0 auto 20px auto; }
+        .album-art { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .advisory {
+            position: absolute; bottom: 10px; right: 10px; background: white; color: black; padding: 2px 5px;
+            font-size: 0.5rem; font-weight: 900; border: 1px solid black; text-transform: uppercase; letter-spacing: 1px;
+        }
+        h1 { margin: 0; font-size: 1.8rem; text-shadow: 0 0 10px rgba(138, 43, 226, 0.8); }
+        h2 { margin: 5px 0 20px 0; font-size: 1rem; color: #b3b3b3; font-weight: 400; }
+        .track-list { list-style: none; padding: 0; text-align: left; margin-top: 20px; }
+        .track {
+            padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: background 0.3s;
+            display: flex; align-items: center; border-radius: 10px;
+        }
+        .track:hover, .track.active { background: rgba(138, 43, 226, 0.2); }
+        .track-num { color: #8A2BE2; font-weight: bold; margin-right: 15px; width: 20px; }
+        .track-info { flex-grow: 1; }
+        .track-title { font-weight: bold; display: block; }
+        .track-artist { font-size: 0.8rem; color: #b3b3b3; }
+        .play-icon { font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+        .track:hover .play-icon, .track.active .play-icon { opacity: 1; }
+        .lyrics-box {
+            margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.5); border-radius: 10px; min-height: 100px;
+            font-style: italic; color: #ddd; font-size: 0.9rem; line-height: 1.5; border-left: 3px solid #8A2BE2;
+            display: flex; align-items: center; justify-content: center; animation: slideUp 0.5s ease;
+        }
+        .player-controls { margin-top: 20px; display: flex; justify-content: center; align-items: center; gap: 20px; font-size: 1.5rem; }
+        .play-btn {
+            background: #fff; color: #000; width: 50px; height: 50px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; cursor: pointer;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <div class="welcome-screen" id="welcomeScreen">
+        <h1 style="margin-bottom: 20px;"> 18 <br> THE ALBUM</h1>
+        <button class="start-btn" onclick="startExperience()"> MUMU ÜFLE <i class="fas fa-play"></i></button>
+    </div>
+
+    <div class="container" id="mainApp">
+        <div class="album-art-container">
+            <img src="berat.jpg" alt="Berat Album Cover" class="album-art" id="albumArt">
+            <div class="advisory">BIRTHDAY BOY<br>ADVISORY</div>
+        </div>
+
+        <h1 id="mainTitle">YENİ YAŞ</h1>
+        <h2>Motive x Berat</h2>
+
+        <div class="player-controls">
+            <i class="fas fa-step-backward" onclick="prevTrack()" style="cursor:pointer"></i>
+            <div class="play-btn" onclick="toggleMusic()">
+                <i class="fas fa-pause" id="playIcon"></i>
+            </div>
+            <i class="fas fa-step-forward" onclick="nextTrack()" style="cursor:pointer"></i>
+        </div>
+
+        <ul class="track-list">
+            <li class="track active" onclick="playSong(1)">
+                <span class="track-num">1</span>
+                <div class="track-info">
+                    <span class="track-title">Intro (Brotha)</span>
+                    <span class="track-artist">Berat x Bilal </span>
+                </div>
+                <i class="fas fa-play play-icon"></i>
+            </li>
+
+            <li class="track" onclick="playSong(2)">
+                <span class="track-num">2</span>
+                <div class="track-info">
+                    <span class="track-title">Feat. Hira</span>
+                    <span class="track-artist"> Yüce aşk <i class="fas fa-heart" style="color:#8A2BE2"></i></span>
+                </div>
+                <i class="fas fa-play play-icon"></i>
+            </li>
+
+            <li class="track" onclick="playSong(3)">
+                <span class="track-num">3</span>
+                <div class="track-info">
+                    <span class="track-title">18 (Bonus Track)</span>
+                    <span class="track-artist">Motive x Berat</span>
+                </div>
+                <i class="fas fa-play play-icon"></i>
+            </li>
+        </ul>
+
+        <div class="lyrics-box" id="messageBox">
+            İyi ki doğdun kardeşim! Bu sene senin senen olsun. Motive'nin dediği gibi: "Bi' yolunu bulucaz elbet."
+        </div>
+    </div>
+
+    <audio id="bgMusic"></audio>
+
+    <script>
+        const audio = document.getElementById("bgMusic");
+        const playIcon = document.getElementById("playIcon");
+        let currentTrackId = 1; // Şu an çalan şarkı numarası
+
+        // --- AYARLAR: MÜZİK DOSYA İSİMLERİ ---
+        const songList = {
+            1: "sarki1.m4a", // Girişte çalacak şarkı
+            2: "sarki2.m4a", // Hira'ya tıklayınca çalacak şarkı
+            3: "sarki3.m4a"  // 3. maddede çalacak şarkı
+        };
+
+        // MESAJ LİSTESİ
+        const messages = {
+            1: "Kardeşim Berat, iyi ki doğdun! Birlikte nice senelere, Motive'nin dediği gibi: Bi' yolunu bulucaz elbet. 🎂",
+            2: "Hayatımın anlamı, doğum günün kutlu olsun. İyi ki varsın, seni çok seviyorum. Nice yaşlarına aşkım! -Hira ❤️",
+            3: "Bu sene senin senen olacak! Yeni yaşında her şey gönlünce olsun. 🚀🔥"
+        };
+
+        function startExperience() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            
+            // İlk şarkıyı başlat
+            playSong(1);
+        }
+
+        // Şarkı Değiştirme ve Oynatma Fonksiyonu
+        function playSong(trackId) {
+            // Eğer zaten o şarkı çalıyorsa baştan başlatma, devam etsin (İsteğe bağlı)
+            // Ama sen her tıklamada o şarkı çalsın istedin, o yüzden kaynağı değiştiriyoruz:
+
+            // 1. Dosya adını al
+            const songName = songList[trackId];
+            
+            // 2. Audio kaynağını değiştir
+            // Eğer çalan şarkı zaten bu ise sadece oynatmaya devam et (kesinti olmasın)
+            if (currentTrackId !== trackId || audio.getAttribute('src') !== songName) {
+                audio.src = songName;
+                audio.load(); // Yeni kaynağı yükle
+                audio.play();
+            } else {
+                if(audio.paused) audio.play();
+            }
+
+            currentTrackId = trackId;
+            
+            // 3. İkonu Pause yap
+            playIcon.classList.remove('fa-play');
+            playIcon.classList.add('fa-pause');
+
+            // 4. Görsel Güncellemeler (Mesaj ve Aktif Sınıfı)
+            updateUI(trackId);
+        }
+
+        function updateUI(trackId) {
+            // Listedeki aktif sınıfını değiştir
+            document.querySelectorAll('.track').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.track')[trackId-1].classList.add('active');
+
+            // Mesaj kutusunu güncelle
+            const box = document.getElementById('messageBox');
+            box.style.opacity = 0;
+            setTimeout(() => {
+                box.innerHTML = messages[trackId];
+                box.style.opacity = 1;
+            }, 300);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+            } else {
+                audio.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+            }
+        }
+
+        // İleri Geri Butonları İçin Ekstra Fonksiyonlar
+        function nextTrack() {
+            let nextId = currentTrackId + 1;
+            if (nextId > 3) nextId = 1; // Başa dön
+            playSong(nextId);
+        }
+
+        function prevTrack() {
+            let prevId = currentTrackId - 1;
+            if (prevId < 1) prevId = 3; // Sona dön
+            playSong(prevId);
+        }
+    </script>
+</body>
+</html>
